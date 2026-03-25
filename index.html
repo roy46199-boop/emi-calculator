@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EMI Calculator India - Loan EMI Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <meta name="description" content="Free EMI Calculator India. Calculate loan EMI instantly for home loan, car loan, personal loan.">
+  <meta name="keywords" content="emi calculator india, loan emi calculator, home loan emi">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 { color: #38bdf8; }
+
+    .box {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 350px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      background: #38bdf8;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💰 EMI Calculator India</h1>
+
+<div class="box">
+  <input type="number" id="loan" placeholder="Loan Amount (₹)">
+  <input type="number" id="rate" placeholder="Interest Rate (%)">
+  <input type="number" id="time" placeholder="Loan Tenure (Months)">
+
+  <button onclick="calcEMI()">Calculate EMI</button>
+
+  <div class="result" id="emi"></div>
+</div>
+
+<script>
+function calcEMI() {
+  let P = document.getElementById("loan").value;
+  let r = document.getElementById("rate").value / 12 / 100;
+  let n = document.getElementById("time").value;
+
+  let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+
+  document.getElementById("emi").innerText =
+    "Monthly EMI: ₹" + Math.round(emi);
+}
+</script>
+
+</body>
+</html>

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>EMI Calculator India - Loan EMI Tool</title>
+  <title>EMI Calculator India 2026 | Loan EMI Tool</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO -->
-  <meta name="description" content="Free EMI Calculator India. Calculate loan EMI instantly for home loan, car loan, personal loan.">
-  <meta name="keywords" content="emi calculator india, loan emi calculator, home loan emi">
+  <meta name="description" content="Calculate EMI for home loan, car loan, personal loan instantly. Free EMI Calculator India with interest and total payment.">
+  <meta name="keywords" content="emi calculator india, home loan emi calculator, loan calculator">
 
   <style>
     body {
       font-family: Arial;
-      background: #0f172a;
+      background: linear-gradient(135deg,#0f172a,#020617);
       color: white;
       text-align: center;
       padding: 20px;
@@ -20,12 +20,12 @@
     h1 { color: #38bdf8; }
 
     .box {
-      background: #1e293b;
+      background: rgba(255,255,255,0.05);
       padding: 25px;
       border-radius: 15px;
-      max-width: 350px;
+      max-width: 380px;
       margin: auto;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
     }
 
     input, button {
@@ -47,12 +47,22 @@
       font-size: 18px;
       color: #22c55e;
     }
+
+    .ad {
+      margin: 20px;
+      padding: 10px;
+      background: #1e293b;
+      border-radius: 10px;
+      color: #94a3b8;
+    }
   </style>
 </head>
 
 <body>
 
 <h1>💰 EMI Calculator India</h1>
+
+<div class="ad">[ Ad Space Top ]</div>
 
 <div class="box">
   <input type="number" id="loan" placeholder="Loan Amount (₹)">
@@ -62,7 +72,11 @@
   <button onclick="calcEMI()">Calculate EMI</button>
 
   <div class="result" id="emi"></div>
+  <div class="result" id="interest"></div>
+  <div class="result" id="total"></div>
 </div>
+
+<div class="ad">[ Ad Space Bottom ]</div>
 
 <script>
 function calcEMI() {
@@ -71,9 +85,17 @@ function calcEMI() {
   let n = document.getElementById("time").value;
 
   let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  let total = emi * n;
+  let interest = total - P;
 
   document.getElementById("emi").innerText =
     "Monthly EMI: ₹" + Math.round(emi);
+
+  document.getElementById("interest").innerText =
+    "Total Interest: ₹" + Math.round(interest);
+
+  document.getElementById("total").innerText =
+    "Total Payment: ₹" + Math.round(total);
 }
 </script>
 

@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!DOCTYPE html>
 <html>
 <head>
-  <title>EMI Calculator India 2026 | Advanced Tool</title>
+  <title>EMI Calculator Pro Max | Compare Loans</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -9,99 +9,120 @@
   <style>
     body {
       font-family: Arial;
-      background: linear-gradient(135deg,#0f172a,#020617);
+      background: #0f172a;
       color: white;
       text-align: center;
       padding: 20px;
+    }
+
+    .light {
+      background: #f1f5f9;
+      color: black;
     }
 
     h1 { color: #38bdf8; }
 
     .box {
       background: rgba(255,255,255,0.05);
-      padding: 25px;
+      padding: 20px;
       border-radius: 15px;
-      max-width: 400px;
-      margin: auto;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      max-width: 420px;
+      margin: 10px auto;
     }
 
     input, button {
       width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 10px;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
       border: none;
     }
 
     button {
       background: #38bdf8;
       cursor: pointer;
-      font-weight: bold;
     }
 
     .result {
       margin-top: 10px;
       color: #22c55e;
     }
-
-    canvas {
-      margin-top: 20px;
-    }
   </style>
 </head>
 
 <body>
 
-<h1>💰 EMI Calculator Pro</h1>
+<h1>💰 EMI Calculator Fintech</h1>
 
+<button onclick="toggleTheme()">Toggle Dark/Light</button>
+
+<!-- LOAN 1 -->
 <div class="box">
-  <input type="number" id="loan" placeholder="Loan Amount (₹)">
-  <input type="number" id="rate" placeholder="Interest Rate (%)">
-  <input type="number" id="time" placeholder="Loan Tenure (Months)">
-
-  <button onclick="calcEMI()">Calculate</button>
-
-  <div class="result" id="emi"></div>
-  <div class="result" id="interest"></div>
-  <div class="result" id="total"></div>
-
-  <canvas id="chart"></canvas>
-
-  <button onclick="share()">Share Result</button>
+  <h3>Loan 1</h3>
+  <input id="loan1" placeholder="Loan Amount">
+  <input id="rate1" placeholder="Interest %">
+  <input id="time1" placeholder="Months">
 </div>
+
+<!-- LOAN 2 -->
+<div class="box">
+  <h3>Loan 2</h3>
+  <input id="loan2" placeholder="Loan Amount">
+  <input id="rate2" placeholder="Interest %">
+  <input id="time2" placeholder="Months">
+</div>
+
+<button onclick="compare()">Compare Loans</button>
+
+<div class="result" id="result1"></div>
+<div class="result" id="result2"></div>
+
+<canvas id="chart"></canvas>
+
+<button onclick="download()">Download Report</button>
 
 <script>
 let chart;
 
-function calcEMI() {
-  let P = loan.value;
-  let r = rate.value / 12 / 100;
-  let n = time.value;
-
+function calc(P, r, n) {
+  r = r / 12 / 100;
   let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
   let total = emi * n;
-  let interest = total - P;
+  return {emi: emi, total: total};
+}
 
-  document.getElementById("emi").innerText = "EMI: ₹" + Math.round(emi);
-  document.getElementById("interest").innerText = "Interest: ₹" + Math.round(interest);
-  document.getElementById("total").innerText = "Total: ₹" + Math.round(total);
+function compare() {
+  let l1 = calc(loan1.value, rate1.value, time1.value);
+  let l2 = calc(loan2.value, rate2.value, time2.value);
+
+  result1.innerText = "Loan1 EMI: ₹" + Math.round(l1.emi);
+  result2.innerText = "Loan2 EMI: ₹" + Math.round(l2.emi);
 
   if(chart) chart.destroy();
 
   chart = new Chart(document.getElementById("chart"), {
-    type: 'pie',
+    type: 'bar',
     data: {
-      labels: ['Principal', 'Interest'],
+      labels: ['Loan1','Loan2'],
       datasets: [{
-        data: [P, interest]
+        label: 'Total Payment',
+        data: [l1.total, l2.total]
       }]
     }
   });
 }
 
-function share() {
-  alert("Share this website link with friends!");
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+function download() {
+  let text = result1.innerText + "\n" + result2.innerText;
+  let blob = new Blob([text], {type: "text/plain"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "emi-report.txt";
+  a.click();
 }
 </script>
 

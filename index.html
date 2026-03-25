@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>EMI Calculator India 2026 | Loan EMI Tool</title>
+  <title>EMI Calculator India 2026 | Advanced Tool</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO -->
-  <meta name="description" content="Calculate EMI for home loan, car loan, personal loan instantly. Free EMI Calculator India with interest and total payment.">
-  <meta name="keywords" content="emi calculator india, home loan emi calculator, loan calculator">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
     body {
@@ -23,7 +21,7 @@
       background: rgba(255,255,255,0.05);
       padding: 25px;
       border-radius: 15px;
-      max-width: 380px;
+      max-width: 400px;
       margin: auto;
       box-shadow: 0 0 20px rgba(0,0,0,0.5);
     }
@@ -38,64 +36,72 @@
 
     button {
       background: #38bdf8;
-      font-weight: bold;
       cursor: pointer;
+      font-weight: bold;
     }
 
     .result {
-      margin-top: 15px;
-      font-size: 18px;
+      margin-top: 10px;
       color: #22c55e;
     }
 
-    .ad {
-      margin: 20px;
-      padding: 10px;
-      background: #1e293b;
-      border-radius: 10px;
-      color: #94a3b8;
+    canvas {
+      margin-top: 20px;
     }
   </style>
 </head>
 
 <body>
 
-<h1>💰 EMI Calculator India</h1>
-
-<div class="ad">[ Ad Space Top ]</div>
+<h1>💰 EMI Calculator Pro</h1>
 
 <div class="box">
   <input type="number" id="loan" placeholder="Loan Amount (₹)">
   <input type="number" id="rate" placeholder="Interest Rate (%)">
   <input type="number" id="time" placeholder="Loan Tenure (Months)">
 
-  <button onclick="calcEMI()">Calculate EMI</button>
+  <button onclick="calcEMI()">Calculate</button>
 
   <div class="result" id="emi"></div>
   <div class="result" id="interest"></div>
   <div class="result" id="total"></div>
+
+  <canvas id="chart"></canvas>
+
+  <button onclick="share()">Share Result</button>
 </div>
 
-<div class="ad">[ Ad Space Bottom ]</div>
-
 <script>
+let chart;
+
 function calcEMI() {
-  let P = document.getElementById("loan").value;
-  let r = document.getElementById("rate").value / 12 / 100;
-  let n = document.getElementById("time").value;
+  let P = loan.value;
+  let r = rate.value / 12 / 100;
+  let n = time.value;
 
   let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
   let total = emi * n;
   let interest = total - P;
 
-  document.getElementById("emi").innerText =
-    "Monthly EMI: ₹" + Math.round(emi);
+  document.getElementById("emi").innerText = "EMI: ₹" + Math.round(emi);
+  document.getElementById("interest").innerText = "Interest: ₹" + Math.round(interest);
+  document.getElementById("total").innerText = "Total: ₹" + Math.round(total);
 
-  document.getElementById("interest").innerText =
-    "Total Interest: ₹" + Math.round(interest);
+  if(chart) chart.destroy();
 
-  document.getElementById("total").innerText =
-    "Total Payment: ₹" + Math.round(total);
+  chart = new Chart(document.getElementById("chart"), {
+    type: 'pie',
+    data: {
+      labels: ['Principal', 'Interest'],
+      datasets: [{
+        data: [P, interest]
+      }]
+    }
+  });
+}
+
+function share() {
+  alert("Share this website link with friends!");
 }
 </script>
 
